@@ -1,61 +1,94 @@
-"use client";
-
 import React from "react";
 
-interface Link {
+interface LinkItem {
   title: string;
   url: string;
 }
 
-const links: Link[] = [
+interface LinkSection {
+  heading: string;
+  links: LinkItem[];
+}
+
+const sections: LinkSection[] = [
   {
-    title: "Program Details",
-    url: "https://cosognepal.org/programs/code-for-charity",
+    heading: "Programs",
+    links: [
+      {
+        title: "Code for Charity",
+        url: "/focus/charity",
+      },
+      {
+        title: "Skills & Fellowships",
+        url: "/focus/skills",
+      },
+      {
+        title: "Schools & CS Clubs",
+        url: "/focus/schools",
+      },
+    ],
   },
   {
-    title: "Want website/help? (for non-profits)",
-    url: "https://docs.google.com/forms/d/e/1FAIpQLScojNFk_uLuQd48KgT8zkCrbRqPjApYeWPGPVeESG19rlxZ3A/viewform",
-  },
-  {
-    title: "Get Involved (Volunteer)",
-    url: "https://docs.google.com/forms/d/e/1FAIpQLSc2gUJOq5UNuBdoReEn2gPS-BgXt5NajkEgjhyFnQTBbaUjng/viewform",
-  },
-  {
-    title: "Collaborate with us (for companies)",
-    url: "forms.gle/nKwtAMG2Q4rL57QW7",
-  },
-  {
-    title: "Read more on our blogs",
-    url: "https://blog.cosognepal.org/",
+    heading: "Contact",
+    links: [
+      {
+        title: "Instagram",
+        url: "https://www.instagram.com/cosognepal",
+      },
+      {
+        title: "LinkedIn",
+        url: "https://linkedin.com/company/cosognepal",
+      },
+      {
+        title: "Facebook",
+        url: "https://www.facebook.com/Cosognepal",
+      },
+    ],
   },
 ];
 
 export default function LinksPage() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-8 bg-gray-50">
-      <div className="w-full max-w-md space-y-8">
-        {/* Header/Title */}
+    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12 bg-gray-50">
+      <div className="w-full max-w-content space-y-10">
         <div className="text-center space-y-2">
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
-            Code for Charity
+            Cosog Nepal
           </h1>
-          <p className="text-sm md:text-base text-gray-600">Connect with us</p>
+          <p className="text-sm md:text-base text-gray-600">
+            Coding for Social Good Nepal
+          </p>
         </div>
 
-        {/* Links Container */}
-        <div className="space-y-4">
-          {links.map((link, index) => (
-            <a
-              key={index}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block w-full p-4 bg-white rounded-lg border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-200 text-center text-base md:text-lg font-medium text-gray-800 hover:text-gray-900"
-            >
-              {link.title}
-            </a>
-          ))}
-        </div>
+        {sections.map((section) => (
+          <div key={section.heading} className="space-y-3">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-500">
+              {section.heading}
+            </h2>
+            <div className="space-y-3">
+              {section.links.map((link) => {
+                const isExternal = link.url.startsWith("http");
+                return (
+                  <a
+                    key={link.title}
+                    href={link.url}
+                    {...(isExternal
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="block w-full p-4 bg-white rounded-lg border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-200 text-center text-base md:text-lg font-medium text-gray-800 hover:text-gray-900"
+                  >
+                    {link.title}
+                    {isExternal && (
+                      <span className="ml-1.5 text-gray-400" aria-hidden>
+                        ↗
+                      </span>
+                    )}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
