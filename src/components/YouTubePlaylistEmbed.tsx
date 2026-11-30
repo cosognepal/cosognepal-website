@@ -14,18 +14,21 @@ type YouTubePlaylistEmbedProps = {
   playlistId: string;
   title: string;
   className?: string;
+  initialVideos?: PlaylistVideo[];
 };
 
 export default function YouTubePlaylistEmbed({
   playlistId,
   title,
   className,
+  initialVideos,
 }: YouTubePlaylistEmbedProps) {
-  const [videos, setVideos] = useState<PlaylistVideo[]>([]);
+  const [videos, setVideos] = useState<PlaylistVideo[]>(initialVideos ?? []);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initialVideos);
 
   useEffect(() => {
+    if (initialVideos) return;
     fetch(`/api/youtube-playlist?playlistId=${playlistId}`)
       .then((res) => res.json())
       .then((data) => {
@@ -33,7 +36,7 @@ export default function YouTubePlaylistEmbed({
       })
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, [playlistId]);
+  }, [playlistId, initialVideos]);
 
   const activeVideo = videos[activeIndex];
   const embedSrc = activeVideo
@@ -69,9 +72,13 @@ export default function YouTubePlaylistEmbed({
           />
         </div>
 
-        {/* Sidebar — fixed 280px on desktop */}
-        {videos.length > 0 && (
-          <div className="max-h-[420px] overflow-y-auto rounded-lg border border-rule bg-paper">
+        {/* Sidebar */}
+        <div className="max-h-[420px] overflow-y-auto rounded-lg border border-rule bg-paper">
+          {loading ? (
+            <div className="flex items-center justify-center p-6 text-sm text-muted">
+              Loading playlist…
+            </div>
+          ) : videos.length > 0 ? (
             <ul>
               {videos.map((video, i) => (
                 <li key={video.id} className="border-b border-rule/50 last:border-b-0 py-1">
@@ -120,13 +127,23 @@ export default function YouTubePlaylistEmbed({
                 </li>
               ))}
             </ul>
-          </div>
-        )}
+          ) : (
+            <div className="flex flex-col items-center justify-center gap-3 p-6 text-center">
+              <p className="text-sm text-muted">
+                Use the player controls to browse videos, or view the full playlist on YouTube.
+              </p>
+              <a
+                href={`https://www.youtube.com/playlist?list=${playlistId}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:text-brand-hover transition-colors"
+              >
+                Open playlist ↗
+              </a>
+            </div>
+          )}
+        </div>
       </div>
-
-      {loading && videos.length === 0 && (
-        <p className="text-sm text-muted mt-3">Loading playlist...</p>
-      )}
     </section>
   );
 }

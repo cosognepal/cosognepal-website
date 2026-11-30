@@ -455,6 +455,7 @@ export default function ProgramPageTemplate({
             <YouTubePlaylistEmbed
               playlistId={program.playlistId}
               title="Recorded lectures"
+              {...(program.playlistVideos ? { initialVideos: program.playlistVideos } : {})}
             />
           </>
         )}

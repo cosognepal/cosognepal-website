@@ -78,6 +78,7 @@ export type Program = {
   liveUrl?: string;
   blogUrl?: string;
   playlistId?: string;
+  playlistVideos?: { id: string; title: string; thumbnail: string; duration: string }[];
   projects?: { title: string; description: string }[];
   programPartners?: { name: string; role: string }[];
 };
