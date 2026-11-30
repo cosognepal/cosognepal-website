@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { MapPinned, Languages, Compass, Server } from "lucide-react";
 
 import Container from "@/components/ui/Container";
@@ -7,6 +8,7 @@ import StatBar from "@/components/StatBar";
 import SectionRule from "@/components/SectionRule";
 import CTABanner from "@/components/CTABanner";
 import FAQ from "@/app/_components/FAQ";
+import YouTubePlaylistEmbed from "@/components/YouTubePlaylistEmbed";
 import JsonLd from "@/components/JsonLd";
 import {
   educationalProgramJsonLd,
@@ -14,6 +16,7 @@ import {
   PRIORITY_SEO_PATHS,
 } from "@/lib/seo";
 import { TECH_PAILA_URL } from "@/lib/routes";
+import paymentologyLogo from "@/assets/images/Partners/paymentology_long.png";
 import type { Stat } from "@/content/types";
 
 function TechPailaLogo({ className }: { className?: string }) {
@@ -285,9 +288,38 @@ export default function TechPailaPage() {
           </div>
         </section>
 
+        {/* Alumni stories */}
+        <SectionRule />
+        <YouTubePlaylistEmbed
+          playlistId="PLKE1X1xZFAFdJZIN7cO-nQb3vocoPagT8"
+          title="Hear from alumni"
+        />
+
         {/* FAQ */}
         <SectionRule />
         <FAQ data={FAQS} />
+      </Container>
+
+      {/* Supported by */}
+      <Container>
+        <div className="flex flex-col items-center gap-3 py-4 text-center">
+          <p className="text-xs font-semibold uppercase tracking-widest text-muted">
+            Supported by
+          </p>
+          <a
+            href="https://www.paymentology.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image
+              src={paymentologyLogo}
+              alt="Paymentology"
+              width={280}
+              height={120}
+              className="h-16 w-auto opacity-70 transition-opacity hover:opacity-100"
+            />
+          </a>
+        </div>
       </Container>
 
       {/* Closing CTA */}
