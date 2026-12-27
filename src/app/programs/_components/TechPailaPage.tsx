@@ -16,7 +16,7 @@ import {
   PRIORITY_SEO_PATHS,
 } from "@/lib/seo";
 import { TECH_PAILA_URL } from "@/lib/routes";
-import paymentologyLogo from "@/assets/images/Partners/paymentology_long.png";
+import paymentologyLogo from "@/assets/images/Partners/paymentology.png";
 import type { Stat } from "@/content/types";
 
 function TechPailaLogo({ className }: { className?: string }) {
