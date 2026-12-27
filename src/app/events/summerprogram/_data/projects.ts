@@ -26,6 +26,8 @@ export type SummerProject = {
   about: string;
   problem: string;
   techStack: string[];
+  blogUrl: string;
+  presentationVideoId: string;
   mentor: ProjectPerson;
   coMentor: ProjectPerson;
   links: ProjectLink[];
@@ -34,75 +36,108 @@ export type SummerProject = {
 export const PROJECTS_SECTION_TITLE = "Projects";
 
 export const PROJECTS_SECTION_SUBTITLE =
-  "";
+  "Six teams spent 14 weeks building environmental tech — read their stories and watch their showcase presentations.";
 
 export const summerProjects: SummerProject[] = [
-  {
-    slug: "forest-fire-detection",
-    emoji: "🌲",
-    name: "Forest-Fire Detection",
-    hook: "Live wildfire alerts for Nepal, straight from satellites",
-    about:
-      "The team builds a real-time wildfire monitoring system that pulls live hotspot data from NASA FIRMS satellites, plots active fires on an interactive map of Nepal, and automatically sends SMS alerts to at-risk communities through Twilio.",
-    problem:
-      "Nepal recorded 5,125 wildfire incidents in the first half of 2024 alone — the highest ever. Most rural communities receive no early warning at all; fires are discovered when smoke is already visible.",
-    techStack: ["Python", "Leaflet.js", "NASA FIRMS API", "Twilio"],
-    mentor: { name: "Kailash Pantha", role: "Mentor", photo: kailashPanthaPhoto },
-    coMentor: { name: "Roshan Acharya", role: "Co-Mentor", photo: "" },
-    links: [],
-  },
   {
     slug: "deforestation-watch",
     emoji: "🌳",
     name: "Deforestation Watch",
-    hook: "Making Nepal's disappearing forests visible from space",
+    hook: "Explore Nepal’s forest-loss patterns in one interactive site",
     about:
-      "The team tracks forest-cover loss using open satellite data from Global Forest Watch, builds before-and-after comparison maps in QGIS, and calculates canopy loss across districts with Python — turning invisible, gradual destruction into hard evidence.",
+      "The team processed open forest-change datasets (including Global Forest Watch–style sources), compared methodologies, and standardized on 2015–2025 coverage for consistency. They combined Python analysis, Matplotlib charts, QGIS map exports, and policy research into a single website where visitors can filter by province and district and explore loss trends — using existing published data, not live satellite feeds.",
     problem:
-      "Nepal has lost over 58,000 hectares of forest since 2001 to illegal logging, encroachment, and road construction. Without visual evidence, enforcement and policy accountability remain weak.",
-    techStack: ["Python", "QGIS", "Global Forest Watch"],
+      "Forest cover shifts across years and regions, but tables of hectares lost are hard for communities and students to read. Without clear visualization, gradual loss stays invisible and accountability stays weak.",
+    techStack: [
+      "Python",
+      "pandas",
+      "Matplotlib",
+      "QGIS",
+      "Global Forest Watch data",
+      "Interactive web platform",
+      "Git & GitHub",
+    ],
+    blogUrl:
+      "https://blog.cosognepal.org/building-deforestation-watch-turning-nepal-s-forest-data-into-an-interactive-platform",
+    presentationVideoId: "VoAlXLOxmGc",
     mentor: { name: "Ashish Pandey", role: "Mentor", photo: ashishPandeyPhoto },
     coMentor: { name: "Binod Pandey", role: "Co-Mentor", photo: "" },
     links: [],
   },
   {
-    slug: "endangered-species-tracker",
-    emoji: "🦅",
-    name: "Endangered-Species Tracker",
-    hook: "Mapping the shrinking habitats of Nepal's rarest animals",
+    slug: "urban-air-quality-alarm",
+    emoji: "💨",
+    name: "Urban Air-Quality Alarm",
+    hook: "ESP32 sensors, live AQI, and warnings when air turns dangerous",
     about:
-      "The team cleans real wildlife sighting data, then builds interactive maps and charts showing where Nepal's endangered species live and how their habitats are changing — guided by IUCN Red List criteria and real field survey methods.",
+      "The team wired ESP32 boards to MQ-135, DHT11, and PM2.5 sensors, streamed readings through a Node.js/Express backend, trained a Python model to flag worsening trends, and built a React dashboard that updates as data arrives. The goal is an affordable, understandable alarm for Kathmandu-style pollution spikes — not just charts experts already see.",
     problem:
-      "23% of Nepal's 212 mammal species are at risk, from snow leopards to one-horned rhinos. Conservation decisions need clear, accessible data — most of it currently sits in scattered spreadsheets.",
-    techStack: ["Python", "pandas", "Chart.js"],
-    mentor: { name: "Samiksha Khadka", role: "Mentor", photo: samikshaKhadkaPhoto },
-    coMentor: { name: "Raushan Pandit", role: "Co-Mentor", photo: "" },
+      "Kathmandu often ranks among the world’s most polluted capitals, yet most residents lack real-time, actionable AQI context tied to what they breathe day to day.",
+    techStack: [
+      "ESP32",
+      "MQ-135 & PM2.5 sensors",
+      "DHT11",
+      "Node.js & Express",
+      "Python (predictive model)",
+      "React dashboard",
+      "IoT data pipeline",
+    ],
+    blogUrl:
+      "https://blog.cosognepal.org/real-time-urban-air-quality-alarm-for-nepal",
+    presentationVideoId: "gpGR7ulnQVU",
+    mentor: { name: "Prashant Bhatta", role: "Mentor", photo: prashantBhattaPhoto },
+    coMentor: { name: "Pradeep Bhatta", role: "Co-Mentor", photo: "" },
     links: [],
   },
   {
     slug: "nepali-eco-chatbot",
     emoji: "💬",
     name: "Nepali Eco-Chatbot",
-    hook: "Conservation knowledge for anyone with WhatsApp... in Nepali",
+    hook: "Climate answers on WhatsApp — in Nepali and English",
     about:
-      "The team builds a conversational chatbot in Nepali using Botpress, integrated directly with WhatsApp through the Meta Cloud API. It answers everyday conservation questions — making environmental knowledge accessible to farmers, students, and communities in their own language.",
+      "To close the language gap in conservation education, the team built a WhatsApp assistant backed by a retrieval pipeline over curated Nepali environmental sources (IUCN, ICIMOD, DNPWC, WWF Nepal). Users get localized climate and AQI-style answers in Nepali; curated sources are at data.nepaliecochat.bot and the assistant is live at nepaliecochat.bot.",
     problem:
-      "Most environmental information in Nepal exists only in English or buried in government documents. Over 44% of Nepalis speak Nepali as their first language, and WhatsApp is the country's most used messaging platform.",
-    techStack: ["Botpress", "Meta Cloud API", "WhatsApp"],
+      "Most ecological knowledge in Nepal is in English or buried in government documents, while WhatsApp is how many communities already communicate — especially in Nepali.",
+    techStack: [
+      "WhatsApp Cloud API",
+      "Cloudflare Workers",
+      "Hono",
+      "RAG pipeline",
+      "Turso (SQLite) & Drizzle ORM",
+      "Hugging Face embeddings",
+      "HTML/CSS/JS",
+      "GitHub Actions",
+    ],
+    blogUrl:
+      "https://blog.cosognepal.org/increasing-environmental-literacy-through-whatsapp",
+    presentationVideoId: "nObbEKqQ8Z0",
     mentor: { name: "Saroj Regmi", role: "Mentor", photo: sarojRegmiPhoto },
     coMentor: { name: "Shrijan Poudel", role: "Co-Mentor", photo: "" },
-    links: [],
+    links: [
+      { label: "Try the chatbot", url: "https://www.nepaliecochat.bot" },
+      { label: "Project data", url: "https://data.nepaliecochat.bot" },
+    ],
   },
   {
     slug: "plant-disease-detector",
     emoji: "🌿",
     name: "Plant-Disease Detector",
-    hook: "Point a camera at a sick crop, get a diagnosis in seconds",
+    hook: "Three ML paths to healthier crops — env risk, leaf images, and spectra",
     about:
-      "The team builds a Flutter mobile app that runs a TensorFlow Lite machine-learning model directly on the phone — a farmer photographs a diseased plant and instantly receives the diagnosis plus organic remedy suggestions, no internet required.",
+      "Rather than claiming a field-ready diagnosis app, the team built guided learning around three honest approaches: environmental conditions for disease risk, leaf-image classifiers, and visible/near-infrared spectral patterns. Fellows worked through incomplete notebooks, debated who the product is for, and focused on whether results can be trusted — with classroom datasets, not Nepal-wide field validation yet.",
     problem:
-      "Two-thirds of Nepalis depend on agriculture. Crop diseases like potato late blight devastate harvests, and without diagnosis tools, farmers over-spray pesticides — harming soil, water, and their own health.",
-    techStack: ["Flutter", "Dart", "TensorFlow Lite"],
+      "Roughly six in ten Nepali households depend on agriculture, yet crop disease still wipes out harvests and pushes farmers toward heavier pesticide use when they cannot identify problems early.",
+    techStack: [
+      "Python",
+      "Jupyter notebooks",
+      "Environmental sensor datasets",
+      "Image classification (ML)",
+      "Spectral / NIR analysis",
+      "PlantVillage-style leaf data",
+    ],
+    blogUrl:
+      "https://blog.cosognepal.org/what-plant-disease-detection-taught-us-about-building-for-nepal",
+    presentationVideoId: "snxs4vD24x0",
     mentor: {
       name: "Bhishma Pd. Bhandari",
       role: "Mentor",
@@ -112,17 +147,53 @@ export const summerProjects: SummerProject[] = [
     links: [],
   },
   {
-    slug: "urban-air-quality-alarm",
-    emoji: "💨",
-    name: "Urban Air-Quality Alarm",
-    hook: "Know when air near you turns dangerous - before you breathe it",
+    slug: "forest-fire-detection",
+    emoji: "🌲",
+    name: "Forest-Fire Detection",
+    hook: "From satellite hotspots to a live fire map of Nepal",
     about:
-      "The team builds a real-time dashboard streaming PM2.5 data from OpenAQ sensors, calculates the Air Quality Index live, and pushes notifications through Firebase the moment pollution crosses dangerous thresholds.",
+      "After researching Nepal’s peak fire season and NASA FIRMS documentation, the team narrowed from fire-risk prediction to a visual prototype: MODIS/VIIRS active-fire detections on an interactive map with a heatmap, user-drawn focus areas, and a demo email-alert workflow. It is a proof of concept — not ground-truthed early warning — but a practical bridge between satellite data and something communities can interpret.",
     problem:
-      "Kathmandu's PM2.5 levels average nearly nine times the WHO guideline, and the city has topped global pollution rankings. Air pollution contributes to an estimated 35,000+ premature deaths in Nepal every year — most people never know when the air is at its worst.",
-    techStack: ["React", "Firebase", "OpenAQ API"],
-    mentor: { name: "Prashant Bhatta", role: "Mentor", photo: prashantBhattaPhoto },
-    coMentor: { name: "Pradeep Bhatta", role: "Co-Mentor", photo: "" },
+      "In early April 2024 alone, ICIMOD recorded twice as many forest fires as all of March. Ground observers cannot cover Nepal’s varied forests continuously; satellite thermal anomalies help, but each detection still needs careful interpretation on the ground.",
+    techStack: [
+      "Python",
+      "NASA FIRMS API",
+      "Firefly.js",
+      "Interactive maps & heatmap",
+      "Email alert workflow",
+      "GitHub",
+    ],
+    blogUrl:
+      "https://blog.cosognepal.org/from-temperature-readings-to-a-forest-fire-map-our-fourteen-week-journey",
+    presentationVideoId: "gySkYHgeKtY",
+    mentor: { name: "Kailash Pantha", role: "Mentor", photo: kailashPanthaPhoto },
+    coMentor: { name: "Roshan Acharya", role: "Co-Mentor", photo: "" },
+    links: [],
+  },
+  {
+    slug: "endangered-species-tracker",
+    emoji: "🦅",
+    name: "Endangered-Species Tracker",
+    hook: "IUCN-grounded species data, maps, and reporting in one app",
+    about:
+      "Fellows compiled endangered-species records from the IUCN Red List (with DNPWC and Wikipedia for context), stored them in Google Sheets, and shipped prototypes that search species, show conservation status and habitat, plot sightings on a Nepal map, let users report poaching, and connect to experts. Streamlit apps and a Next.js full-stack version explored the same problem with different skill levels on the team.",
+    problem:
+      "Many threatened mammals and birds beyond tigers and rhinos lack accessible, location-aware data in Nepal. Conservation decisions and public awareness both suffer when information sits in scattered PDFs and spreadsheets.",
+    techStack: [
+      "Python & Streamlit",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "MongoDB",
+      "Leaflet / Folium maps",
+      "Google Sheets",
+      "Gemini AI (ID & chatbot)",
+      "Vercel",
+    ],
+    blogUrl: "https://blog.cosognepal.org/endangered-species-tracker",
+    presentationVideoId: "NKnLqmtY47w",
+    mentor: { name: "Samiksha Khadka", role: "Mentor", photo: samikshaKhadkaPhoto },
+    coMentor: { name: "Raushan Pandit", role: "Co-Mentor", photo: "" },
     links: [],
   },
 ];

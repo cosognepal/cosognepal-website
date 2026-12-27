@@ -10,7 +10,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Copy } from "lucide-react";
+import { ArrowRight, Check, Copy, Play } from "lucide-react";
 import { Icon } from "@/components/Icon";
 import PlaceholderAvatar from "@/components/ui/PlaceholderAvatar";
 import { cn } from "@/lib/utils";
@@ -194,6 +194,29 @@ export default function ProjectModal({
                 </h2>
                 <p className={`text-primary mt-1`}>{project.hook}</p>
               </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 px-5 md:px-0">
+              <Link
+                href={project.blogUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-empactathon-primary px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#0f8a44] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-empactathon-primary/50 focus-visible:ring-offset-2"
+              >
+                Read full story
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              {project.presentationVideoId && (
+                <a
+                  href={`https://www.youtube.com/watch?v=${project.presentationVideoId}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`inline-flex items-center gap-2 ${scRadius} ${scBorder} bg-white/70 px-4 py-2.5 text-sm font-semibold text-empactathon-dark hover:bg-white transition-colors`}
+                >
+                  <Play className="h-4 w-4 text-empactathon-primary" aria-hidden />
+                  Watch presentation
+                </a>
+              )}
             </div>
 
             <section className="space-y-2">
